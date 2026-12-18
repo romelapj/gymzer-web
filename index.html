@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GymZer para Android</title>
+<meta name="claude:search" content="Landing page de GymZer, una app de Android para registrar entrenamientos de fuerza en el gimnasio. Presenta el registro serie a serie, la técnica animada, las rutinas, los widgets y los amigos, con una demo que se puede tocar y la descarga del APK. Fondo grafito con un panel naranja y un atleta ilustrado que se mueve.">
+<meta name="description" content="GymZer te dice qué entrenamiento toca, recuerda tus pesos y cuenta el descanso. App de fuerza para Android, en español.">
+<meta name="theme-color" content="#1C1C20">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700&family=Roboto:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<svg hidden>
+  <symbol id="mark" viewBox="7 12 36 24"><path fill="currentColor" d="M17,12L36,12L34.4,17.5L17.4,17.5L13.6,30.5L24.6,30.5L25.8,26.5L19.8,26.5L21.1,22L33.1,22L29,36L10,36L7.2,32L11.8,16Z"/><path fill="#FF651F" d="M38,12H43L36,36H31Z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12.8l4.4 4.4L19 7.6"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M5 12h14"/></symbol>
+  <symbol id="cup" viewBox="0 0 24 24"><path fill="currentColor" d="M19 5h-2V4a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v1H5a2 2 0 0 0-2 2v1a5 5 0 0 0 4.4 4.9A5 5 0 0 0 11 15.9V19H8a1 1 0 0 0 0 2h8a1 1 0 0 0 0-2h-3v-3.1a5 5 0 0 0 3.6-3A5 5 0 0 0 21 8V7a2 2 0 0 0-2-2ZM5 8V7h2v3.8A3 3 0 0 1 5 8Zm14 0a3 3 0 0 1-2 2.8V7h2v1Z"/></symbol>
+</svg>
+
+<header class="hero" id="inicio">
+  <nav aria-label="Principal">
+    <a class="brand" href="#inicio"><svg aria-hidden="true"><use href="#mark"/></svg>GymZer</a>
+    <div class="links"><a href="#entrenar">Entrenar</a><a href="#tecnica">Técnica</a><a href="#rutinas">Rutinas</a><a href="#amigos">Amigos</a></div>
+    <a class="small button" href="#descargar">Descargar</a>
+  </nav>
+  <div class="panel" aria-hidden="true"></div>
+  <div class="copy">
+    <h1>Tú levantas. GymZer lleva la cuenta.</h1>
+    <p>Te dice qué entrenamiento toca, recuerda cuánto levantaste la última vez y cuenta el descanso. Tú solo marcas la serie.</p>
+    <div class="action">
+      <a class="button" data-apk href="descargas/GymZer-0.3.0.apk" download>Descargar para Android</a>
+      <span>Versión 0.3.0, 3,2 MB<br>Android 8.0 o posterior</span>
+    </div>
+    <p class="notice" role="status" hidden></p>
+  </div>
+  <div class="figure">
+    <canvas id="hero-athlete" role="img" aria-label="El atleta de GymZer haciendo elevaciones laterales con mancuernas"></canvas>
+    <div class="widget" aria-label="Demo del widget Hoy toca">
+      <div aria-live="polite"><b id="w-day">Hombros</b><strong id="w-name">Elevaciones laterales</strong><span id="w-set">Serie 1 de 3 · 10 kg × 12</span></div>
+      <div class="sets" id="w-bar" aria-hidden="true"></div>
+      <div class="pair"><button id="w-more" type="button" hidden>+30 s</button><button id="w-go" class="button" type="button">Serie hecha</button></div>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+<section class="train" id="entrenar">
+  <div class="phone">
+    <div class="screen" role="group" aria-label="Demo de la pantalla de entrenamiento">
+      <div class="top"><span></span><div><b id="t-time">24:10</b><small id="t-count">4 de 16 series</small></div><span></span></div>
+      <div class="segments" aria-hidden="true"><i style="--v:100%" class="full"></i><i id="t-seg" class="now"></i><i></i><i></i></div>
+      <div class="title"><div><b>Press plano con barra</b><small>Pecho</small></div><canvas id="t-move" aria-hidden="true"></canvas></div>
+      <div class="barbell" id="t-bar" aria-hidden="true"></div>
+      <div class="controls">
+        <div><output id="t-kg">60</output><small id="t-side">kg · 22,5 por lado</small><p><button type="button" data-kg="-1" aria-label="Bajar peso"><svg><use href="#minus"/></svg></button><button type="button" data-kg="1" aria-label="Subir peso"><svg><use href="#plus"/></svg></button></p></div>
+        <div><output id="t-reps">8</output><small>repeticiones</small><p><button type="button" data-reps="-1" aria-label="Bajar repeticiones"><svg><use href="#minus"/></svg></button><button type="button" data-reps="1" aria-label="Subir repeticiones"><svg><use href="#plus"/></svg></button></p></div>
+      </div>
+      <div class="past"><small>La última vez: 57,5 kg × 8</small><b id="t-best"><svg aria-hidden="true"><use href="#cup"/></svg><span></span></b></div>
+      <ol id="t-sets"></ol>
+      <div class="bottom">
+        <div class="rest" id="t-rest" hidden><i></i><div><small>Descanso</small><b>01:30</b></div><button type="button" data-rest="30">+30 s</button><button type="button" data-rest="0">Saltar</button></div>
+        <button class="button" id="t-done" type="button">Completar serie 1</button>
+      </div>
+    </div>
+  </div>
+  <div class="text">
+    <h2>Una serie a la vez</h2>
+    <p class="lead">Entre series no hay ganas de llenar formularios. La pantalla muestra la serie que sigue y un solo botón grande. Pruébala: el teléfono funciona.</p>
+    <dl>
+      <div><dt>Sube el peso una vez</dt><dd>Las series que faltan con ese mismo peso se ajustan solas, y el dibujo te muestra qué discos cargar.</dd></div>
+      <div><dt>La marca a batir, a la vista</dt><dd>Debajo de los controles están la última vez y tu mejor serie. Si la superas, te avisa en el momento.</dd></div>
+      <div><dt>El descanso se cuenta solo</dt><dd>Empieza al completar la serie. El teléfono vibra al terminar, también con la app cerrada o la pantalla apagada.</dd></div>
+      <div><dt>Superseries y circuitos</dt><dd>Une ejercicios en la rutina y la app va alternando entre ellos.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="technique" id="tecnica">
+  <div class="text">
+    <h2>Mira cómo se hace antes de cargar la barra</h2>
+    <p class="lead">El catálogo tiene 52 ejercicios y 29 traen animación. El naranja marca el músculo que trabaja.</p>
+    <div class="moves" id="moves" role="group" aria-label="Elige un ejercicio"></div>
+  </div>
+  <div class="stage">
+    <canvas id="stage" role="img"></canvas>
+    <div><b id="phase"></b><button id="pause" type="button">Pausar</button></div>
+  </div>
+  <div class="cues" aria-live="polite"><h3 id="cue-name"></h3><ul id="cues"></ul><p><b>Evita</b><span id="mistake"></span></p></div>
+</section>
+
+<section class="routines" id="rutinas">
+  <div class="text"><h2>Empieza con un plan o arma el tuyo</h2><p class="lead">Elige una plantilla y el inicio te propone cada día lo que toca. Ninguna trae pesos: los pones tú. Todo se puede cambiar, desde el orden hasta el descanso de cada ejercicio.</p></div>
+  <div class="plans" id="plans"></div>
+</section>
+
+<section class="friends" id="amigos">
+  <div class="text">
+    <h2>Entrenar acompañado, sin enseñar tus pesos</h2>
+    <p class="lead">Comparte tu código y acepta a quien quieras. Tus amigos ven que entrenaste y pueden darte un bíceps de me gusta. Los pesos, las repeticiones y las notas no salen de tu cuenta. Esta parte sí necesita una.</p>
+    <p>Los widgets llevan lo mismo a la pantalla de inicio: quién está entrenando, cómo va tu semana y el entrenamiento de hoy, para marcar series sin abrir la app.</p>
+  </div>
+  <div class="widgets">
+    <img src="img/preview_friends.png" width="644" height="600" loading="lazy" alt="Widget de amigos: Beto está entrenando espalda y bíceps; Caro hizo piernas hoy">
+    <img src="img/preview_week.png" width="644" height="390" loading="lazy" alt="Widget de la semana: un entrenamiento de tres, te faltan dos">
+    <img src="img/preview_today.png" width="644" height="390" loading="lazy" alt="Widget de hoy: sentadilla con barra, serie 1 de 3, con el botón Serie hecha">
+    <small>Widgets de la app con datos de ejemplo.</small>
+  </div>
+</section>
+
+<section class="progress" id="progreso">
+  <div class="text">
+    <h2>Compara tu primera sesión con la última</h2>
+    <p class="lead">Progreso pone lado a lado la mejor serie de cada ejercicio: la del primer día y la más reciente. Si el peso es el mismo, cuentan las repeticiones.</p>
+    <ul class="gains" id="gains"></ul>
+    <small>Datos de ejemplo.</small>
+  </div>
+  <figure>
+    <canvas id="poster" width="1080" height="1350" role="img" aria-label="Imagen para compartir: entrenamiento Push A, 16 series, 4 ejercicios y 52 minutos"></canvas>
+    <figcaption><span>Cada entrenamiento se comparte como imagen. Tus pesos solo salen si tú lo activas.</span><label>Mostrar mis pesos<input type="checkbox" id="weights" role="switch"></label></figcaption>
+  </figure>
+</section>
+
+<section class="facts">
+  <h2>Tus datos son tuyos</h2>
+  <dl>
+    <div><dt>Sin internet</dt><dd>Todo se guarda primero en el teléfono. En el sótano del gimnasio funciona igual.</dd></div>
+    <div><dt>Sin cuenta, si prefieres</dt><dd>Puedes entrar con «Ahora no». Con una cuenta recuperas rutinas e historial en otro teléfono.</dd></div>
+    <div><dt>Con salida</dt><dd>Desde Perfil borras tu cuenta, tus rutinas y tu historial, aquí y en el servidor.</dd></div>
+  </dl>
+</section>
+</main>
+
+<section class="download" id="descargar">
+  <div>
+    <h2>Descárgala antes de tu próximo entrenamiento</h2>
+    <a class="dark button" data-apk href="descargas/GymZer-0.3.0.apk" download>Descargar GymZer 0.3.0</a>
+    <p class="notice" role="status" hidden></p>
+  </div>
+  <ol>
+    <li><b>Abre el archivo</b>Es un APK de 3,2 MB para Android 8.0 o posterior. No hay versión para iPhone.</li>
+    <li><b>Permite la instalación</b>Android te pedirá permiso para instalar apps desde tu navegador, porque no viene de Google Play.</li>
+    <li><b>Elige con qué rutina empiezas</b>Y cuántos días a la semana quieres entrenar. Lo demás se cambia después.</li>
+  </ol>
+</section>
+<footer><a class="brand" href="#inicio"><svg aria-hidden="true"><use href="#mark"/></svg>GymZer</a><span>App de entrenamiento de fuerza para Android</span></footer>
+
+<script src="athlete.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
